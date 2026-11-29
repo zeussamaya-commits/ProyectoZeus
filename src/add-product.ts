@@ -1,7 +1,7 @@
 import { CategoriesService } from "./classes/categories.service.ts";
 import { ProductsService } from "./classes/products.service.ts";
 import type { ProductInsert } from "./interfaces/product.ts";
-import { initAuthenticatedPage } from "./utils.ts";
+import { initAuthenticatedPage, getErrorMessage } from "./utils.ts";
 
 initAuthenticatedPage();
 
@@ -74,11 +74,6 @@ newProductForm.addEventListener("submit", async event => {
     await productsService.post(product);
     location.assign("index.html");
   } catch (error) {
-    const message = (error as { message?: string | string[] }).message;
-    alert(
-      Array.isArray(message)
-        ? message.join("\n")
-        : (message ?? "Error al guardar el producto")
-    );
+    alert(getErrorMessage(error, "No se ha podido crear el producto"));
   }
 });

@@ -4,7 +4,12 @@ import { MapService } from "./classes/map-service.ts";
 import { type User } from "./interfaces/user.ts";
 import { UserService } from "./classes/user.service.ts";
 import { RatingsService } from "./classes/ratings.service.ts";
-import { initAuthenticatedPage } from "./utils.ts";
+import {
+  initAuthenticatedPage,
+  distanceFormat,
+  dateFormat,
+  getErrorMessage,
+} from "./utils.ts";
 
 initAuthenticatedPage();
 
@@ -13,19 +18,6 @@ const productsService = new ProductsService();
 const userService = new UserService();
 const ratingsService = new RatingsService();
 let myUserId = 0;
-
-const distanceFormat = new Intl.NumberFormat("es-ES", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const dateFormat = new Intl.DateTimeFormat("es-ES", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-});
 
 const ownerPhoto = document.getElementById("ownerPhoto") as HTMLImageElement;
 const ownerName = document.getElementById("ownerName") as HTMLSpanElement;
@@ -105,12 +97,7 @@ ratingForm.addEventListener("submit", async (event): Promise<void> => {
     const updated = await productsService.getId(Number(id));
     showProduct(updated);
   } catch (error) {
-    const message = (error as { message?: string | string[] }).message;
-    alert(
-      Array.isArray(message)
-        ? message.join("\n")
-        : (message ?? "No se ha podido enviar la valoración")
-    );
+    alert(getErrorMessage(error, "No se ha podido enviar la valoración"));
   }
 });
 

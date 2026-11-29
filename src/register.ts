@@ -1,5 +1,6 @@
 import { AuthService } from "./classes/auth.service.ts";
 import { MyGeolocation } from "./classes/my-geolocation.ts";
+import { getErrorMessage } from "./utils.ts";
 
 const formRegister = document.getElementById(
   "form-register"
@@ -42,12 +43,7 @@ formRegister.addEventListener("submit", async (evento: Event) => {
     });
     location.assign("login.html");
   } catch (error) {
-    const message = (error as { message?: string | string[] }).message;
-    alert(
-      Array.isArray(message)
-        ? message.join("\n")
-        : (message ?? "Error al registrar")
-    );
+    alert(getErrorMessage(error, "No se ha podido registrar"));
   }
 });
 

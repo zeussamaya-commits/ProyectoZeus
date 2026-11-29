@@ -1,6 +1,6 @@
 import { UserService } from "./classes/user.service.ts";
 import { type User } from "./interfaces/user.ts";
-import { initAuthenticatedPage } from "./utils.ts";
+import { getErrorMessage, initAuthenticatedPage } from "./utils.ts";
 
 initAuthenticatedPage();
 
@@ -110,12 +110,7 @@ profileForm.addEventListener("submit", async (event): Promise<void> => {
     toggleEditMode(editProfileBtn, profileFormContainer, false);
     alert("Perfil actualizado correctamente");
   } catch (error) {
-    const message = (error as { message?: string | string[] }).message;
-    alert(
-      Array.isArray(message)
-        ? message.join("\n")
-        : (message ?? "No se ha podido actualizar el perfil")
-    );
+    alert(getErrorMessage(error, "No se ha podido actualizar el perfil."));
   }
 });
 
@@ -133,12 +128,7 @@ passwordForm.addEventListener("submit", async (event): Promise<void> => {
     toggleEditMode(editPasswordBtn, passwordFormContainer, false);
     alert("Contraseña actualizada correctamente");
   } catch (error) {
-    const message = (error as { message?: string | string[] }).message;
-    alert(
-      Array.isArray(message)
-        ? message.join(" ")
-        : (message ?? "No se ha podido actualizar la contraseña")
-    );
+    alert(getErrorMessage(error, "No se ha podido actualizar."));
   }
 });
 
