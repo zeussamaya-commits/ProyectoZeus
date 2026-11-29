@@ -37,7 +37,7 @@ export class ProductsService {
   }
 
   async delete(id: number): Promise<void> {
-    await this.#http.delete(`${SERVER}/products/${id}`);
+    await this.#http.delete<void>(`${SERVER}/products/${id}`);
   }
 
   async getId(id: number): Promise<Product> {
@@ -48,11 +48,11 @@ export class ProductsService {
   }
 
   async addBookmark(id: number): Promise<void> {
-    return this.#http.post<void, void>(`${SERVER}/products/${id}/bookmarks`);
+    await this.#http.post<void, void>(`${SERVER}/products/${id}/bookmarks`);
   }
 
   async removeBookmark(id: number): Promise<void> {
-    return this.#http.delete(`${SERVER}/products/${id}/bookmarks`);
+    await this.#http.delete<void>(`${SERVER}/products/${id}/bookmarks`);
   }
 
   async buy(id: number): Promise<void> {

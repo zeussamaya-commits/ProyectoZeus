@@ -1,9 +1,6 @@
 import { ProductsService } from "./classes/products.service.ts";
 import { type Product } from "./interfaces/product.ts";
-import { initAuthenticatedPage } from "./utils.ts";
-import { distanceFormat } from "./utils.ts";
-import { dateFormat } from "./utils.ts";
-
+import { initAuthenticatedPage, distanceFormat, dateFormat } from "./utils.ts";
 initAuthenticatedPage();
 
 const productsService = new ProductsService();

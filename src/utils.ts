@@ -11,12 +11,12 @@ export function initAuthenticatedPage(): void {
   });
 }
 
-export const distanceFormat = new Intl.NumberFormat("es-Es", {
+export const distanceFormat = new Intl.NumberFormat("es-ES", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-export const dateFormat = new Intl.DateTimeFormat("es-Es", {
+export const dateFormat = new Intl.DateTimeFormat("es-ES", {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
