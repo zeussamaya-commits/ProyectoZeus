@@ -13,6 +13,7 @@ export default defineConfig({
         addProduct: page("add-product"),
         productDetail: page("product-detail"),
         profile: page("profile"),
+        ratings: page("ratings"),
       },
     },
   },

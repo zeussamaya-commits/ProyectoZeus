@@ -9,6 +9,7 @@ import {
   distanceFormat,
   dateFormat,
   getErrorMessage,
+  formatStars,
 } from "./utils.ts";
 
 initAuthenticatedPage();
@@ -241,7 +242,7 @@ function createRatingCard(
     `${role}: ${user.name}`;
   (card.querySelector(".rating-email") as HTMLElement).textContent = user.email;
   (card.querySelector(".rating-stars") as HTMLElement).textContent =
-    "★".repeat(rating) + "☆".repeat(5 - rating);
+    formatStars(rating);
   (card.querySelector(".rating-score") as HTMLElement).textContent =
     `${rating} / 5`;
   (card.querySelector(".rating-comment") as HTMLElement).textContent =
